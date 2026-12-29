@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 마이크로소프트 스토어판 목록. Name·Publisher·PublisherDisplayName 은 파트너 센터에서 앱 이름을 예약하면 나오는 값으로 바꾼다 -->
+<Package xmlns="http://schemas.microsoft.com/appx/manifest/foundation/windows10"
+  xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10"
+  xmlns:desktop="http://schemas.microsoft.com/appx/manifest/desktop/windows10"
+  xmlns:rescap="http://schemas.microsoft.com/appx/manifest/foundation/windows10/restrictedcapabilities"
+  IgnorableNamespaces="uap desktop rescap">
+  <Identity Name="DeskPlan.StoreTest" Publisher="CN=DeskPlanTest" Version="1.9.0.0" ProcessorArchitecture="x64"/>
+  <Properties>
+    <DisplayName>DeskPlan Store Test</DisplayName>
+    <PublisherDisplayName>DeskPlan</PublisherDisplayName>
+    <Logo>assets\StoreLogo.png</Logo>
+  </Properties>
+  <Dependencies>
+    <TargetDeviceFamily Name="Windows.Desktop" MinVersion="10.0.17763.0" MaxVersionTested="10.0.26100.0"/>
+  </Dependencies>
+  <Resources>
+    <Resource Language="ko-KR"/><Resource Language="en-US"/><Resource Language="ja-JP"/><Resource Language="zh-TW"/><Resource Language="zh-HK"/><Resource Language="zh-CN"/>
+  </Resources>
+  <Applications>
+    <Application Id="DeskPlan" Executable="app\DeskPlan.exe" EntryPoint="Windows.FullTrustApplication">
+      <uap:VisualElements DisplayName="DeskPlan Store Test" Description="DeskPlan - desktop calendar widget" BackgroundColor="transparent"
+        Square150x150Logo="assets\Square150x150Logo.png" Square44x44Logo="assets\Square44x44Logo.png">
+        <uap:DefaultTile Wide310x150Logo="assets\Wide310x150Logo.png"/>
+      </uap:VisualElements>
+      <Extensions>
+        <desktop:Extension Category="windows.startupTask" Executable="app\DeskPlan.exe" EntryPoint="Windows.FullTrustApplication">
+          <desktop:StartupTask TaskId="DeskPlanStartup" Enabled="true" DisplayName="DeskPlan"/>
+        </desktop:Extension>
+      </Extensions>
+    </Application>
+  </Applications>
+  <Capabilities>
+    <Capability Name="internetClient"/>
+    <rescap:Capability Name="runFullTrust"/>
+  </Capabilities>
+</Package>
